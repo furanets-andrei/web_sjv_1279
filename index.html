@@ -52,9 +52,6 @@ nav a:hover,nav a:focus-visible{text-decoration:underline;text-underline-offset:
 .manual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,48px);align-items:start}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;margin-top:12px}
 .btn:hover{filter:brightness(1.1)}
-.rules{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.rules li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.rules b{font-family:"Barlow Condensed",sans-serif;font-size:18px}
 .small{font-size:13px;color:var(--soft)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
@@ -68,8 +65,20 @@ nav a:hover,nav a:focus-visible{text-decoration:underline;text-underline-offset:
 .board+.small,.cards+.small{margin-top:14px}
 footer{background:var(--blueDeep);color:#cfd9ee;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-@media(max-width:760px){.hero .wrap,.manual{grid-template-columns:minmax(0,1fr)}.rules li{grid-template-columns:minmax(0,1fr);gap:2px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.years{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.years button{font:700 20px "Barlow Condensed",sans-serif;min-height:44px;padding:6px 22px;border-radius:8px;border:2px solid var(--blue);background:var(--bg);color:var(--blue);cursor:pointer}
+.years button[aria-selected=true]{background:var(--blue);color:#fff}
+.meet{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:22px;margin-bottom:16px}
+.meet .meta{color:var(--soft);margin:4px 0 14px}
+.docs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.docs li{border-bottom:1px solid var(--line)}
+.docs a{display:flex;align-items:center;gap:14px;padding:12px 4px;min-height:52px;text-decoration:none;color:var(--ink)}
+.docs a:hover .dn{text-decoration:underline}
+.pdf{flex:none;font:700 13px "Barlow Condensed",sans-serif;background:var(--red);color:#fff;border-radius:4px;padding:3px 7px}
+.dn{font-weight:600;color:var(--blue)}
+.dd{display:block;font-size:14px;color:var(--soft)}
+.empty{color:var(--soft);font-style:italic}
+@media(max-width:760px){.hero .wrap,.manual{grid-template-columns:minmax(0,1fr)}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -77,6 +86,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 <nav><div class="wrap">
   <b>SVJ Heřmanická 20</b>
   <a href="#novinky">Novinky</a>
+  <a href="#schuze">Schůze SVJ</a>
+  <a href="#osidleni">Dokumenty k osídlení</a>
   <a href="#manual">Architektonický manuál</a>
   <a href="#kontakty">Kontakty</a>
   <a href="#vybor">Výbor</a>
@@ -89,7 +100,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
         <span class="plate r">1279</span><span class="plate b">20</span>
       </div>
       <h1>Společenství vlastníků Heřmanická 20</h1>
-      <p>Heřmanická 1279/20, 182 00 Praha 8 - Ďáblice. Na tomto webu najdete aktuální informace pro vlastníky a nájemníky, architektonický manuál domu a kontakty na správce a výbor.</p>
+      <p>Heřmanická 1279/20, 182 00 Praha 8 - Ďáblice. Na tomto webu najdete aktuální informace pro vlastníky a nájemníky, dokumenty ke schůzím a k osídlení bytů a kontakty na správce a výbor.</p>
     </div>
     <svg class="house" viewBox="0 0 520 380" role="img" aria-label="Ilustrace domu Heřmanická 20">
       <defs>
@@ -134,36 +145,59 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
         <h3>Shromáždění vlastníků v garáži domu</h3>
         <p>Zveme všechny vlastníky na shromáždění SVJ. Na programu:</p>
         <ul>
-          <li>schválení účetní závěrky za rok 2025,</li>
-          <li>projednání návrhu změn stanov (hlasování proběhne později),</li>
-          <li>zvýšení příspěvku do fondu oprav z 5 Kč/m² na 15 Kč/m² (protinávrh 10 Kč/m²).</li>
+          <li>schválení účetní závěrky a zprávy o hospodaření za rok 2025,</li>
+          <li>zvýšení příspěvku do fondu oprav z 5 na 15 Kč/m² měsíčně od 1. 1. 2027 (protinávrh 10 Kč/m²),</li>
+          <li>představení návrhu změny stanov (bez hlasování),</li>
+          <li>časový režim cirkulace teplé vody a vytápění.</li>
         </ul>
-        <p>Pokud se nemůžete zúčastnit, můžete dát plnou moc jinému vlastníkovi nebo členovi výboru.</p>
+        <p>Schůze se koná v garáži, doporučujeme teplé oblečení. Pokud se nemůžete zúčastnit, můžete se nechat zastoupit na základě písemné plné moci. Pozvánku a všechny podklady najdete v sekci <a href="#schuze">Schůze SVJ</a>.</p>
       </article>
       <article class="note">
         <div class="date">30. 11. 2026</div>
         <h3>Spustili jsme web domu</h3>
-        <p>Na jednom místě tu najdete novinky, architektonický manuál a kontakty. Pokud vám tu něco chybí, napište výboru.</p>
+        <p>Na jednom místě tu najdete novinky, dokumenty ke schůzím, dokumenty k osídlení bytů a kontakty. Pokud vám tu něco chybí, napište výboru.</p>
       </article>
     </div>
   </div>
 </section>
 
-<section id="manual" class="band alt">
+<section id="schuze" class="band alt">
+  <div class="wrap">
+    <h2>Schůze SVJ</h2>
+    <div class="years" role="tablist" aria-label="Rok" id="years"></div>
+    <div id="meetings"></div>
+  </div>
+</section>
+
+<section id="osidleni" class="band">
   <div class="wrap manual">
     <div>
-      <h2>Architektonický manuál</h2>
-      <p>Manuál stanovuje jednotná pravidla pro vzhled domu, aby fasáda, lodžie a společné prostory zůstaly sjednocené. Před každou úpravou, která je vidět zvenku, se prosím podívejte do manuálu a v případě nejasností kontaktujte výbor.</p>
-      <a class="btn" href="#manual" id="manualLink">Otevřít manuál (PDF)</a>
-      <p class="small">Odkaz na PDF bude doplněn.</p>
+      <h2>Dokumenty k osídlení bytů</h2>
+      <p>Návody k obsluze a údržbě vybavení domu a bytů, provozní řád garáží a reklamační řád. Pokud si s něčím nevíte rady, kontaktujte technika správy nebo výbor.</p>
+      <p class="small">Dokumenty se otevírají jako PDF v nové záložce.</p>
     </div>
-    <ul class="rules">
-      <li><b>Lodžie a balkony</b><span>Zasklení, markýzy, žaluzie a zábradlí pouze v provedení a barvách podle manuálu.</span></li>
-      <li><b>Okna a dveře</b><span>Výměna oken a vstupních dveří do bytu v jednotném členění a barvě rámů.</span></li>
-      <li><b>Technika na fasádě</b><span>Venkovní jednotky klimatizace, satelity a antény jen na místech určených manuálem.</span></li>
-      <li><b>Společné prostory</b><span>Chodby, sklepy a garáž: co se smí skladovat a jak hlásit úpravy.</span></li>
-      <li><b>Schválení</b><span>Úpravy vzhledu domu předem odsouhlasí výbor SVJ.</span></li>
+    <ul class="docs">
+        <li><a href="dokumenty/osidleni/01-venkovni-svitidlo.pdf" target="_blank" rel="noopener"><span class="pdf">01</span><span><span class="dn">Venkovní svítidlo</span><span class="dd">Philips, nástěnné svítidlo se senzorem pohybu</span></span></a></li>
+        <li><a href="dokumenty/osidleni/02-pozarni-hlasic.pdf" target="_blank" rel="noopener"><span class="pdf">02</span><span><span class="dn">Požární hlásič</span><span class="dd">návod k obsluze hlásiče F1</span></span></a></li>
+        <li><a href="dokumenty/osidleni/03-rozvadec-elektro.pdf" target="_blank" rel="noopener"><span class="pdf">03</span><span><span class="dn">Rozvaděč elektro</span><span class="dd">návod k bytovému rozvaděči</span></span></a></li>
+        <li><a href="dokumenty/osidleni/04-domaci-audiotelefon-videx.pdf" target="_blank" rel="noopener"><span class="pdf">04</span><span><span class="dn">Domácí audiotelefon Videx</span><span class="dd">obsluha zvonku a otvírání dveří</span></span></a></li>
+        <li><a href="dokumenty/osidleni/05-interierove-dvere-sapeli.pdf" target="_blank" rel="noopener"><span class="pdf">05</span><span><span class="dn">Interiérové dveře SAPELI</span><span class="dd">užívání a údržba</span></span></a></li>
+        <li><a href="dokumenty/osidleni/06-udrzba-oken-a-dveri.pdf" target="_blank" rel="noopener"><span class="pdf">06</span><span><span class="dn">Okna a dveře</span><span class="dd">návod na údržbu kování oken a dveří</span></span></a></li>
+        <li><a href="dokumenty/osidleni/07-podlahove-krytiny.pdf" target="_blank" rel="noopener"><span class="pdf">07</span><span><span class="dn">Podlahové krytiny</span><span class="dd">užívání a údržba podlah</span></span></a></li>
+        <li><a href="dokumenty/osidleni/08-vzt-ventilator-kn2.pdf" target="_blank" rel="noopener"><span class="pdf">08</span><span><span class="dn">VZT ventilátor KN 2</span><span class="dd">návod k použití ventilátoru</span></span></a></li>
+        <li><a href="dokumenty/osidleni/09-garazova-vrata.pdf" target="_blank" rel="noopener"><span class="pdf">09</span><span><span class="dn">Garážová vrata</span><span class="dd">sekční vrata, používání a údržba</span></span></a></li>
+        <li><a href="dokumenty/osidleni/10-venkovni-zaluzie.pdf" target="_blank" rel="noopener"><span class="pdf">10</span><span><span class="dn">Venkovní žaluzie</span><span class="dd">obsluha a údržba</span></span></a></li>
+        <li><a href="dokumenty/osidleni/11-upevneni-na-zateplenou-fasadu.pdf" target="_blank" rel="noopener"><span class="pdf">11</span><span><span class="dn">Upevnění na zateplenou fasádu</span><span class="dd">jak bezpečně kotvit do fasády</span></span></a></li>
+        <li><a href="dokumenty/osidleni/12-provozni-rad-garaze.pdf" target="_blank" rel="noopener"><span class="pdf">12</span><span><span class="dn">Provozní řád garáží</span><span class="dd">pravidla užívání vyhrazených společných částí</span></span></a></li>
+        <li><a href="dokumenty/osidleni/13-reklamacni-rad.pdf" target="_blank" rel="noopener"><span class="pdf">13</span><span><span class="dn">Reklamační řád</span><span class="dd">uplatnění záruky u developera Areál Ďáblice s.r.o.</span></span></a></li>
     </ul>
+  </div>
+</section>
+
+<section id="manual" class="band alt">
+  <div class="wrap">
+    <h2>Architektonický manuál</h2>
+    <p style="max-width:42em">Architektonický manuál, který stanoví jednotná pravidla pro vzhled domu (lodžie, okna, technika na fasádě a společné prostory), připravujeme. Jakmile bude hotový, najdete ho zde.</p>
   </div>
 </section>
 
@@ -174,11 +208,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
       <div class="card">
         <h3>Správce domu</h3>
         <dl>
-          <dt>Firma</dt><dd class="tbd">doplnit název</dd>
-          <dt>Telefon</dt><dd class="tbd">doplnit</dd>
-          <dt>E-mail</dt><dd class="tbd">doplnit</dd>
-          <dt>Úřední hodiny</dt><dd class="tbd">doplnit</dd>
+          <dt>Firma</dt><dd>SPS správa nemovitostí, s.r.o.</dd>
+          <dt>Kontakt</dt><dd>Ing. Renata Vyjdáková</dd>
+          <dt>Telefon</dt><dd><a href="tel:+420245001321">245 001 321</a></dd>
+          <dt>Mobil</dt><dd><a href="tel:+420602963340">602 963 340</a></dd>
+          <dt>E-mail</dt><dd><a href="mailto:vyjdakova@sps-sn.cz">vyjdakova@sps-sn.cz</a></dd>
+          <dt>Adresa</dt><dd>Pod Višňovkou 1661/35, budova A3, 140 00 Praha 4</dd>
+          <dt>Web</dt><dd><a href="https://www.sps-sn.cz">www.sps-sn.cz</a></dd>
         </dl>
+      </div>
+      <div class="card">
+        <h3>Technik správy</h3>
+        <dl>
+          <dt>Jméno</dt><dd>Pavel Bokštefl</dd>
+          <dt>Mobil</dt><dd><a href="tel:+420724034858">724 034 858</a></dd>
+          <dt>E-mail</dt><dd><a href="mailto:bokstefl@sps-sn.cz">bokstefl@sps-sn.cz</a></dd>
+        </dl>
+        <p class="small" style="margin-top:10px">Technické závady, opravy a revize ve společných prostorách domu.</p>
       </div>
       <div class="card">
         <h3>Havárie a poruchy</h3>
@@ -210,7 +256,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   <div class="wrap">
     <h2>Výbor společenství</h2>
     <div class="cards">
-      <div class="card"><div class="date">Předseda</div><h3>Andrei</h3><p class="small">Kontroly, opravy a komunikace se správcem.</p></div>
+      <div class="card"><div class="date">Předseda</div><h3>Andrei Furanets</h3><p class="small">Kontroly, opravy a komunikace se správcem.</p></div>
       <div class="card"><div class="date">Místopředsedkyně</div><h3>Jarmila Pivoňková</h3></div>
       <div class="card"><div class="date">Členka výboru</div><h3>Aljona Mašková</h3></div>
     </div>
@@ -222,9 +268,52 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 <footer class="band">
   <div class="wrap">
     <span>Společenství vlastníků pro dům č.p. 1279, Heřmanická 1279/20, Praha 8 - Ďáblice</span>
-    <span>IČO: <span class="tbd" style="color:inherit">doplnit</span></span>
+    <span>IČO: 21127271</span>
   </div>
 </footer>
+
+<script>
+{
+/* SCHŮZE SVJ - nový rok nebo dokument přidáte sem.
+   PDF nahrajte do složky dokumenty/<rok>/ a doplňte řádek do "docs". */
+const schuze = [
+  { rok: 2026, nazev: "Shromáždění vlastníků", kdy: "15. 12. 2026 v 18:00", kde: "garáž domu",
+    docs: [
+      { n: "Pozvánka na shromáždění", d: "podepsaná pozvánka s programem", f: "dokumenty/2026/pozvanka-2026-12-15.pdf" },
+      { n: "Návrhy usnesení", d: "znění usnesení a potřebné většiny", f: "dokumenty/2026/navrhy-usneseni-2026-12-15.pdf" },
+      { n: "Zpráva o hospodaření a správě domu za rok 2025", d: "příloha pozvánky", f: "dokumenty/2026/zprava-o-hospodareni-2025.pdf" },
+      { n: "Návrh změny stanov", d: "se zvýrazněnými změnami, pouze k diskusi", f: "dokumenty/2026/stanovy-navrh-zmen.pdf" }
+    ] },
+  { rok: 2025, docs: [] }
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const roky = [...new Set(schuze.map(s => s.rok))].sort((a, b) => b - a);
+const yearsEl = document.getElementById("years");
+const meetEl = document.getElementById("meetings");
+
+const show = rok => {
+  yearsEl.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.rok == rok)));
+  const list = schuze.filter(s => s.rok == rok && s.docs.length);
+  meetEl.innerHTML = list.length ? list.map(s => `
+    <article class="meet">
+      <h3>${esc(s.nazev)}</h3>
+      <p class="meta">${esc(s.kdy)}${s.kde ? ", " + esc(s.kde) : ""}</p>
+      <ul class="docs">${s.docs.map(d => `
+        <li><a href="${esc(d.f)}" target="_blank" rel="noopener">
+          <span class="pdf">PDF</span>
+          <span><span class="dn">${esc(d.n)}</span><span class="dd">${esc(d.d || "")}</span></span>
+        </a></li>`).join("")}
+      </ul>
+    </article>`).join("")
+    : `<p class="empty">Pro rok ${esc(rok)} zatím nejsou nahrané žádné dokumenty.</p>`;
+};
+
+yearsEl.innerHTML = roky.map(r => `<button type="button" role="tab" data-rok="${r}">${r}</button>`).join("");
+yearsEl.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.rok); });
+show(roky[0]);
+}
+</script>
 
 </body>
 </html>
