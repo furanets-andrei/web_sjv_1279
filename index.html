@@ -81,7 +81,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .empty{color:var(--soft);font-style:italic}
 .btn{border:0;cursor:pointer;font:600 16px Barlow,system-ui,sans-serif}
 .thumb{display:block;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 6px 20px rgba(20,26,38,.12)}
-.thumb img{display:block;width:100%;height:auto}
+.thumb img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#fff}
+.tcap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;text-align:left}
+.tgo{color:var(--blue);white-space:nowrap}
+.thumb:hover .tgo{text-decoration:underline}
 .viewer{position:fixed;inset:0;z-index:50;background:rgba(10,15,28,.94);display:flex;flex-direction:column}
 .viewer[hidden]{display:none}
 .vbar{display:flex;align-items:center;gap:16px;padding:8px max(4vw,12px);background:var(--blueDeep);color:#fff}
@@ -250,7 +253,8 @@ body.lock{overflow:hidden}
       <p class="small"><a href="dokumenty/manual/architektonicky-manual.pdf" target="_blank" rel="noopener">Otevřít jako PDF</a> (7 stran)</p>
     </div>
     <button class="thumb" type="button" data-manual aria-label="Prohlédnout architektonický manuál">
-      <img src="dokumenty/manual/strana-1.jpg" alt="Titulní strana architektonického manuálu" loading="lazy">
+      <img src="dokumenty/manual/nahled.jpg" width="1200" height="750" alt="Pohled na dům z architektonického manuálu" loading="lazy">
+      <span class="tcap"><span>Architektonický manuál · 7 stran</span><span class="tgo">Otevřít</span></span>
     </button>
   </div>
 </section>
