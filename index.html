@@ -79,6 +79,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .dn{font-weight:600;color:var(--blue)}
 .dd{display:block;font-size:14px;color:var(--soft)}
 .empty{color:var(--soft);font-style:italic}
+.btn{border:0;cursor:pointer;font:600 16px Barlow,system-ui,sans-serif}
+.thumb{display:block;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 6px 20px rgba(20,26,38,.12)}
+.thumb img{display:block;width:100%;height:auto}
+.viewer{position:fixed;inset:0;z-index:50;background:rgba(10,15,28,.94);display:flex;flex-direction:column}
+.viewer[hidden]{display:none}
+.vbar{display:flex;align-items:center;gap:16px;padding:8px max(4vw,12px);background:var(--blueDeep);color:#fff}
+.vbar b{font:700 20px "Barlow Condensed",sans-serif;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vbar a{color:#fff;min-height:44px;display:inline-flex;align-items:center}
+.vclose{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:600 16px Barlow,system-ui,sans-serif;cursor:pointer}
+.vpages{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px max(3vw,8px) 40px}
+.vpages img{display:block;width:100%;max-width:1400px;height:auto;margin:0 auto 14px;background:#fff;border-radius:4px}
+.vpages p{color:#cfd9ee;text-align:center;font-size:14px;margin:0 0 6px}
+body.lock{overflow:hidden}
 .menu-btn{display:none}
 @media(max-width:760px){
   .hero .wrap,.manual{grid-template-columns:minmax(0,1fr)}
@@ -105,6 +118,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .years button{padding:6px 18px}
   .docs a{gap:12px;padding:12px 0}
   footer .wrap{flex-direction:column}
+  .vbar{gap:10px}
+  .vbar b{font-size:17px}
+  .vclose{padding:8px 12px}
+  .vpages{padding:10px 6px 30px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -118,7 +135,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
   <a href="#novinky">Novinky</a>
   <a href="#schuze">Schůze SVJ</a>
   <a href="#osidleni">Dokumenty k osídlení</a>
-  <a href="#manual">Architektonický manuál</a>
+  <a href="#manual" data-manual>Architektonický manuál</a>
   <a href="#kontakty">Kontakty</a>
   <a href="#vybor">Výbor</a>
   </div>
@@ -225,9 +242,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 </section>
 
 <section id="manual" class="band alt">
-  <div class="wrap">
-    <h2>Architektonický manuál</h2>
-    <p style="max-width:42em">Architektonický manuál, který stanoví jednotná pravidla pro vzhled domu (lodžie, okna, technika na fasádě a společné prostory), připravujeme. Jakmile bude hotový, najdete ho zde.</p>
+  <div class="wrap manual">
+    <div>
+      <h2>Architektonický manuál</h2>
+      <p>Manuál stanoví jednotná pravidla pro vzhled domu: neměnné architektonické prvky, stínění oken, zásahy do fasády, markýzy, pergoly a přístřešky, oplocení a zábradlí. Před každou úpravou, která je vidět zvenku, se prosím podívejte do manuálu a v případě nejasností kontaktujte výbor.</p>
+      <button class="btn" type="button" data-manual>Prohlédnout manuál</button>
+      <p class="small"><a href="dokumenty/manual/architektonicky-manual.pdf" target="_blank" rel="noopener">Otevřít jako PDF</a> (7 stran)</p>
+    </div>
+    <button class="thumb" type="button" data-manual aria-label="Prohlédnout architektonický manuál">
+      <img src="dokumenty/manual/strana-1.jpg" alt="Titulní strana architektonického manuálu" loading="lazy">
+    </button>
   </div>
 </section>
 
@@ -295,6 +319,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 </section>
 </main>
 
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Architektonický manuál" hidden>
+  <div class="vbar">
+    <b>Architektonický manuál</b>
+    <a href="dokumenty/manual/architektonicky-manual.pdf" target="_blank" rel="noopener">PDF</a>
+    <button type="button" class="vclose" id="vclose" aria-label="Zavřít">Zavřít ✕</button>
+  </div>
+  <div class="vpages" id="vpages" tabindex="-1"></div>
+</div>
+
 <footer class="band">
   <div class="wrap">
     <span>Společenství vlastníků pro dům č.p. 1279, Heřmanická 1279/20, Praha 8 - Ďáblice</span>
@@ -342,6 +375,27 @@ const show = rok => {
 yearsEl.innerHTML = roky.map(r => `<button type="button" role="tab" data-rok="${r}">${r}</button>`).join("");
 yearsEl.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.rok); });
 show(roky[0]);
+
+const viewer = document.getElementById("viewer");
+const vpages = document.getElementById("vpages");
+let lastFocus = null;
+const openManual = e => {
+  if (e) e.preventDefault();
+  if (!vpages.childElementCount) {
+    vpages.innerHTML = Array.from({ length: 7 }, (_, i) =>
+      `<p>Strana ${i + 1} / 7</p><img src="dokumenty/manual/strana-${i + 1}.jpg" alt="Architektonický manuál, strana ${i + 1}" loading="${i < 2 ? "eager" : "lazy"}">`).join("");
+  }
+  lastFocus = document.activeElement;
+  viewer.hidden = false; document.body.classList.add("lock");
+  vpages.scrollTop = 0; document.getElementById("vclose").focus();
+};
+const closeManual = () => {
+  viewer.hidden = true; document.body.classList.remove("lock");
+  if (lastFocus) lastFocus.focus();
+};
+document.querySelectorAll("[data-manual]").forEach(el => el.addEventListener("click", openManual));
+document.getElementById("vclose").addEventListener("click", closeManual);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !viewer.hidden) closeManual(); });
 
 const nav = document.getElementById("nav");
 const mb = nav.querySelector(".menu-btn");
