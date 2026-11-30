@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVJ Heřmanická 20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: klidná, věcná nástěnka domu, pro sousedy všech věků
+IDEA: smaltované pražské domovní cedulky (modré orientační, červené popisné číslo)
+PICTURE: kreslený dům s cedulkami 1279 a 20 u vchodu
+COLOUR and TYPE: bílá, pražská modrá, červené akcenty; Barlow Condensed na cedulky a nadpisy, Barlow na text
+LAYOUT: úvod s domem, novinky jako nástěnka, manuál, kontakty, výbor, patička
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1424);--ink:light-dark(#141a26,#e9edf5);--soft:light-dark(#5a6377,#a7b0c3);
+--blue:light-dark(#1d4b9a,#3d72d6);--blueDeep:light-dark(#163b7a,#1a2d52);--red:light-dark(#c8102e,#ef4b5f);
+--card:light-dark(#f3f6fb,#152036);--line:light-dark(#dde3ee,#26324d);--wall:light-dark(#eef1f6,#1b2740);--wall2:light-dark(#dfe5ef,#14203a);--win:light-dark(#bcd0ee,#f4d78a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,44px);margin-bottom:20px}
+h3{font-size:22px}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--blueDeep);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+nav b{font:700 20px "Barlow Condensed",sans-serif;margin-right:auto}
+nav a{color:#fff;text-decoration:none;padding:10px 4px;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hero{background:var(--blue);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero p{font-size:17px;max-width:34em;color:#e4ecfb}
+.plates{display:flex;gap:10px;margin:18px 0 6px;flex-wrap:wrap}
+.plate{font:700 26px "Barlow Condensed",sans-serif;padding:4px 18px;border-radius:6px;border:3px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.plate.r{background:var(--red)}.plate.b{background:#163b7a}
+.house{width:100%;height:auto;display:block}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+.note.pin{border:2px solid var(--red)}
+.date{font:700 15px "Barlow Condensed",sans-serif;color:var(--red);margin-bottom:4px;white-space:nowrap}
+.note p{margin:.6em 0 0}.note ul{margin:.6em 0 0;padding-left:1.2em}
+.alt{background:var(--card)}
+.manual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,48px);align-items:start}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;margin-top:12px}
+.btn:hover{filter:brightness(1.1)}
+.rules{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rules li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rules b{font-family:"Barlow Condensed",sans-serif;font-size:18px}
+.small{font-size:13px;color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+.alt .card{background:var(--bg)}
+.card dl{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.card dt{color:var(--soft)}.card dd{margin:0;overflow-wrap:anywhere}
+.tbd{color:var(--red);font-style:italic}
+.sos{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sos span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 14px;white-space:nowrap}
+.sos strong{font-family:"Barlow Condensed",sans-serif;font-size:20px;color:var(--red);margin-right:6px}
+.board+.small,.cards+.small{margin-top:14px}
+footer{background:var(--blueDeep);color:#cfd9ee;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.hero .wrap,.manual{grid-template-columns:minmax(0,1fr)}.rules li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <b>SVJ Heřmanická 20</b>
+  <a href="#novinky">Novinky</a>
+  <a href="#manual">Architektonický manuál</a>
+  <a href="#kontakty">Kontakty</a>
+  <a href="#vybor">Výbor</a>
+</div></nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <div>
+      <div class="plates" aria-label="Číslo popisné 1279, číslo orientační 20">
+        <span class="plate r">1279</span><span class="plate b">20</span>
+      </div>
+      <h1>Společenství vlastníků Heřmanická 20</h1>
+      <p>Heřmanická 1279/20, 182 00 Praha 8 - Ďáblice. Na tomto webu najdete aktuální informace pro vlastníky a nájemníky, architektonický manuál domu a kontakty na správce a výbor.</p>
+    </div>
+    <svg class="house" viewBox="0 0 520 380" role="img" aria-label="Ilustrace domu Heřmanická 20">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".18"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+        <g id="w"><rect width="46" height="38" rx="2" fill="var(--win)"/><rect x="21" width="4" height="38" fill="var(--wall2)"/><rect y="38" width="46" height="5" fill="var(--wall2)"/></g>
+        <g id="b"><rect width="74" height="8" fill="var(--wall2)"/><rect y="8" width="74" height="22" fill="none" stroke="var(--wall2)" stroke-width="3"/><line x1="18" y1="8" x2="18" y2="30" stroke="var(--wall2)" stroke-width="2"/><line x1="37" y1="8" x2="37" y2="30" stroke="var(--wall2)" stroke-width="2"/><line x1="56" y1="8" x2="56" y2="30" stroke="var(--wall2)" stroke-width="2"/></g>
+      </defs>
+      <rect width="520" height="380" fill="url(#sky)"/>
+      <ellipse cx="260" cy="356" rx="250" ry="16" fill="#000" opacity=".18"/>
+      <rect x="70" y="40" width="380" height="316" fill="var(--wall)"/>
+      <rect x="410" y="40" width="40" height="316" fill="var(--wall2)"/>
+      <rect x="60" y="28" width="400" height="16" fill="var(--wall2)"/>
+      <rect x="60" y="28" width="400" height="4" fill="#fff" opacity=".6"/>
+      <g>
+        <use href="#w" x="100" y="64"/><use href="#w" x="180" y="64"/><use href="#w" x="296" y="64"/><use href="#w" x="352" y="64"/>
+        <use href="#w" x="100" y="134"/><use href="#w" x="180" y="134"/><use href="#w" x="296" y="134"/><use href="#w" x="352" y="134"/>
+        <use href="#w" x="100" y="204"/><use href="#w" x="180" y="204"/><use href="#w" x="296" y="204"/><use href="#w" x="352" y="204"/>
+        <use href="#b" x="286" y="104"/><use href="#b" x="286" y="174"/><use href="#b" x="286" y="244"/>
+      </g>
+      <rect x="226" y="270" width="68" height="86" fill="var(--blueDeep)"/>
+      <rect x="232" y="276" width="56" height="80" fill="#2a5bb0"/>
+      <rect x="258" y="276" width="4" height="80" fill="var(--blueDeep)"/>
+      <rect x="216" y="262" width="88" height="10" fill="var(--wall2)"/>
+      <rect x="206" y="352" width="108" height="6" fill="var(--wall2)"/>
+      <rect x="312" y="286" width="44" height="22" rx="3" fill="#c8102e" stroke="#fff" stroke-width="2"/>
+      <text x="334" y="302" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="15" fill="#fff">1279</text>
+      <rect x="318" y="312" width="32" height="22" rx="3" fill="#163b7a" stroke="#fff" stroke-width="2"/>
+      <text x="334" y="328" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="15" fill="#fff">20</text>
+      <rect x="100" y="284" width="46" height="38" rx="2" fill="var(--win)"/><rect x="180" y="284" width="30" height="38" rx="2" fill="var(--win)"/>
+      <rect x="378" y="284" width="20" height="38" rx="2" fill="var(--win)"/>
+    </svg>
+  </div>
+</header>
+
+<main>
+<section id="novinky" class="band">
+  <div class="wrap">
+    <h2>Novinky</h2>
+    <div class="board">
+      <article class="note pin">
+        <div class="date">Shromáždění · 15. 12. 2026 v 18:00</div>
+        <h3>Shromáždění vlastníků v garáži domu</h3>
+        <p>Zveme všechny vlastníky na shromáždění SVJ. Na programu:</p>
+        <ul>
+          <li>schválení účetní závěrky za rok 2025,</li>
+          <li>projednání návrhu změn stanov (hlasování proběhne později),</li>
+          <li>zvýšení příspěvku do fondu oprav z 5 Kč/m² na 15 Kč/m² (protinávrh 10 Kč/m²).</li>
+        </ul>
+        <p>Pokud se nemůžete zúčastnit, můžete dát plnou moc jinému vlastníkovi nebo členovi výboru.</p>
+      </article>
+      <article class="note">
+        <div class="date">30. 11. 2026</div>
+        <h3>Spustili jsme web domu</h3>
+        <p>Na jednom místě tu najdete novinky, architektonický manuál a kontakty. Pokud vám tu něco chybí, napište výboru.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="manual" class="band alt">
+  <div class="wrap manual">
+    <div>
+      <h2>Architektonický manuál</h2>
+      <p>Manuál stanovuje jednotná pravidla pro vzhled domu, aby fasáda, lodžie a společné prostory zůstaly sjednocené. Před každou úpravou, která je vidět zvenku, se prosím podívejte do manuálu a v případě nejasností kontaktujte výbor.</p>
+      <a class="btn" href="#manual" id="manualLink">Otevřít manuál (PDF)</a>
+      <p class="small">Odkaz na PDF bude doplněn.</p>
+    </div>
+    <ul class="rules">
+      <li><b>Lodžie a balkony</b><span>Zasklení, markýzy, žaluzie a zábradlí pouze v provedení a barvách podle manuálu.</span></li>
+      <li><b>Okna a dveře</b><span>Výměna oken a vstupních dveří do bytu v jednotném členění a barvě rámů.</span></li>
+      <li><b>Technika na fasádě</b><span>Venkovní jednotky klimatizace, satelity a antény jen na místech určených manuálem.</span></li>
+      <li><b>Společné prostory</b><span>Chodby, sklepy a garáž: co se smí skladovat a jak hlásit úpravy.</span></li>
+      <li><b>Schválení</b><span>Úpravy vzhledu domu předem odsouhlasí výbor SVJ.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="kontakty" class="band">
+  <div class="wrap">
+    <h2>Kontakty</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Správce domu</h3>
+        <dl>
+          <dt>Firma</dt><dd class="tbd">doplnit název</dd>
+          <dt>Telefon</dt><dd class="tbd">doplnit</dd>
+          <dt>E-mail</dt><dd class="tbd">doplnit</dd>
+          <dt>Úřední hodiny</dt><dd class="tbd">doplnit</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <h3>Havárie a poruchy</h3>
+        <dl>
+          <dt>Havarijní linka správce</dt><dd class="tbd">doplnit</dd>
+          <dt>Výtah</dt><dd class="tbd">doplnit servisní firmu</dd>
+        </dl>
+        <p class="small" style="margin-top:10px">Při havárii (voda, elektřina) nejdřív volejte havarijní linku, potom informujte výbor.</p>
+      </div>
+      <div class="card">
+        <h3>Výbor SVJ</h3>
+        <dl>
+          <dt>E-mail</dt><dd class="tbd">doplnit</dd>
+          <dt>Schránka</dt><dd>poštovní schránka SVJ ve vchodu</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="sos" aria-label="Tísňová čísla">
+      <span><strong>112</strong>tísňová linka</span>
+      <span><strong>150</strong>hasiči</span>
+      <span><strong>155</strong>záchranná služba</span>
+      <span><strong>158</strong>policie</span>
+      <span><strong>1239</strong>únik plynu</span>
+    </div>
+  </div>
+</section>
+
+<section id="vybor" class="band alt">
+  <div class="wrap">
+    <h2>Výbor společenství</h2>
+    <div class="cards">
+      <div class="card"><div class="date">Předseda</div><h3>Andrei</h3><p class="small">Kontroly, opravy a komunikace se správcem.</p></div>
+      <div class="card"><div class="date">Místopředsedkyně</div><h3>Jarmila Pivoňková</h3></div>
+      <div class="card"><div class="date">Členka výboru</div><h3>Aljona Mašková</h3></div>
+    </div>
+    <p class="small">Výbor pracuje bez nároku na odměnu.</p>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <span>Společenství vlastníků pro dům č.p. 1279, Heřmanická 1279/20, Praha 8 - Ďáblice</span>
+    <span>IČO: <span class="tbd" style="color:inherit">doplnit</span></span>
+  </div>
+</footer>
+
+</body>
+</html>
